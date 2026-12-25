@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إشارات ماكد Binance</title>
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>">
+<style>
+:root{--bg:#0b1220;--card:#111a2b;--line:#22304a;--text:#e8eef7;--muted:#93a4bc;--green:#16a34a;--greenBg:#123524;--red:#dc2626;--redBg:#3a1414;--accent:#2563eb;--radius:14px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.55;-webkit-text-size-adjust:100%}
+.top{padding:20px 16px 4px;text-align:center}
+.top h1{margin:0;font-size:22px}
+.sub{margin:4px 0 0;color:var(--muted);font-size:13px}
+.wrap{max-width:760px;margin:0 auto;padding:12px 12px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px}
+.controls label{display:block;font-weight:700;margin-bottom:8px}
+.searchRow{display:flex;gap:8px}
+.searchRow input{flex:1;min-width:0;background:#0d1626;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px;direction:ltr;text-align:left;text-transform:uppercase}
+button{font-family:inherit;cursor:pointer}
+.primary{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:15px;font-weight:700}
+.ghost{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+.iconBtn{background:transparent;color:#f5c542;border:1px solid var(--line);border-radius:10px;width:42px;height:42px;font-size:20px;line-height:1}
+.tfRow,.filterRow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.tf,.filter{flex:1;background:#0d1626;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:10px 6px;font-size:14px;font-weight:700}
+.tf.active,.filter.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.rowBetween{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.rowBetween .primary{flex:1}
+.status{margin:12px 0 2px;font-size:14px}
+.numbers{direction:ltr;text-align:left;font-variant-numeric:tabular-nums;unicode-bidi:isolate}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.signals{display:flex;flex-direction:column;gap:10px}
+.sig{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;text-align:right;width:100%}
+.sig:active{border-color:var(--accent)}
+.sigTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sym{font-weight:800;font-size:17px;letter-spacing:.3px}
+.badge{font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.badge.above{background:var(--greenBg);color:#4ade80}
+.badge.below{background:var(--redBg);color:#f87171}
+.sigNums{margin-top:6px;font-size:13px;color:var(--muted)}
+.sigNums b{color:var(--text);font-weight:700}
+.detail .symTitle{margin:0;font-size:24px;direction:ltr;text-align:left}
+.price{font-size:26px;font-weight:800;margin:8px 0 0}
+.stateLine{font-weight:800;font-size:17px;margin:10px 0 4px}
+.stateLine.above{color:#4ade80}
+.stateLine.below{color:#f87171}
+.explain{background:#0d1626;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.chartWrap{background:#0d1626;border:1px solid var(--line);border-radius:12px;padding:8px;margin-top:10px}
+#chart{width:100%;height:auto;display:block;touch-action:none}
+.legend{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.sw{display:inline-block;width:22px;height:4px;border-radius:2px}
+.sw.green{background:var(--green)}
+.sw.red{background:var(--red)}
+.foot{text-align:center;color:var(--muted);font-size:12px;padding:6px 14px 22px;max-width:760px;margin:0 auto}
+[hidden]{display:none!important}
+@media (min-width:640px){.top h1{font-size:26px}.sig{padding:14px 16px}}
+
+</style>
+</head>
+<body>
+<header class="top">
+<h1>إشارات ماكد Binance</h1>
+<p class="sub">العقود الآجلة الدائمة — للمتابعة فقط دون تنفيذ صفقات</p>
+</header>
+<main class="wrap">
+<section class="card controls">
+<form id="searchForm" class="searchForm">
+<label for="searchInput">بحث عن عقد معين</label>
+<div class="searchRow">
+<input id="searchInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SUPERUSDT">
+<button type="submit" class="primary">بحث</button>
+</div>
+</form>
+<div class="tfRow" role="group" aria-label="الفريم">
+<button type="button" class="tf" data-tf="15m">ربع ساعة</button>
+<button type="button" class="tf active" data-tf="1h">ساعة</button>
+<button type="button" class="tf" data-tf="1d">يومي</button>
+</div>
+<div class="rowBetween">
+<button type="button" id="refreshBtn" class="primary">تحديث مباشر</button>
+<button type="button" id="installBtn" class="ghost" hidden>إضافة إلى الشاشة الرئيسية</button>
+</div>
+<p id="statusText" class="status" aria-live="polite">جاهز لجلب الأسعار من Binance مباشرة من متصفح جهازك.</p>
+<p id="statusNumbers" class="numbers muted" dir="ltr"></p>
+<div class="filterRow" role="group" aria-label="فلترة الإشارة">
+<button type="button" class="filter active" data-filter="all">الكل</button>
+<button type="button" class="filter" data-filter="above">فوق الإشارة</button>
+<button type="button" class="filter" data-filter="below">تحت الإشارة</button>
+</div>
+</section>
+<section id="listView">
+<div id="signals" class="signals">
+<p id="emptyMsg" class="card muted" hidden>لا توجد نتائج مطابقة حاليًا. جرّب كلمة بحث أخرى أو تحديثًا مباشرًا.</p>
+</div>
+</section>
+<section id="detailView" hidden>
+<button type="button" id="backBtn" class="ghost">عودة إلى القائمة</button>
+<div class="card detail">
+<div class="rowBetween">
+<h2 id="dSymbol" class="symTitle"></h2>
+<button type="button" id="dWatch" class="iconBtn" aria-label="المفضلة">☆</button>
+</div>
+<p id="dPrice" class="price numbers" dir="ltr">
+<p id="dChange" class="numbers muted" dir="ltr">
+</p>
+<p id="dState" class="stateLine"></p>
+<p id="dNumbers" class="numbers" dir="ltr"></p>
+<p id="dCross" class="muted"></p>
+<p class="explain">شرح بسيط: الخط الأخضر هو خط الماكد السريع، والخط الأحمر هو خط الإشارة الأبطأ. عندما يعبر الأخضر فوق الأحمر تكون الحالة للأعلى، وعندما يعبر الأخضر تحته تكون الحالة للأسفل. نعرض هنا حالة آخر تقاطع على الشموع المغلقة فقط.</p>
+<div class="chartWrap">
+<canvas id="chart" width="720" height="420"></canvas>
+</div>
+<p class="muted small">للتحكم في الرسم: قرّص بإصبعين للتكبير والتصغير، واسحب بإصبع واحد للتحريك أثناء التكبير، وانقر نقرًا مزدوجًا أو زر إعادة العرض للعودة للعرض الكامل.</p>
+<div class="rowBetween">
+<span class="legend"><i class="sw green"></i>الماكد</span>
+<span class="legend"><i class="sw red"></i>الإشارة</span>
+<button type="button" id="resetView" class="ghost">إعادة العرض</button>
+</div>
+</div>
+</section>
+</main>
+<p class="foot">إشارات تعليمية للمتابعة فقط وليست نصيحة مالية. البيانات من واجهات Binance العامة دون مفاتيح ودون تنفيذ أي صفقة.</p>
+<script>
+'use strict';
+var API='https://fapi.binance.com/fapi/v1/';
+var TF_LABEL={'15m':'ربع ساعة','1h':'ساعة','1d':'يومي'};
+var TOP_N=40;
+var PINNED=['SUPERUSDT','STRKUSDT'];
+var CACHE_MS=30000;
+var CHART_POINTS=72;
+var state={tf:'1h',filter:'all',symbols:[],signals:{},tickers:{},watch:{},selected:null,loading:false,symbolsAt:0,lastUpdated:0};
+var signalCache={};
+var view={zoom:1,offset:0};
+function $(id){return document.getElementById(id);}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function fmtPrice(n){
+  if(!isFinite(n))return '—';
+  var d=2;
+  var a=Math.abs(n);
+  if(a>0&&a<0.01)d=8;else if(a<1)d=6;else if(a<100)d=4;
+  return Number(n).toFixed(d);
+}
+function fmtSig(n){
+  if(!isFinite(n))return '—';
+  if(n===0)return '0';
+  var a=Math.abs(n);
+  if(a>=1)return String(Math.round(n*10000)/10000);
+  return String(Number(n.toPrecision(5)));
+}
+function fmtPct(n){
+  if(n===null||n===undefined||!isFinite(n))return '—';
+  var s=n>0?'+':(n<0?'':'');
+  return s+Number(n).toFixed(2)+'%';
+}
+function fmtVol(n){
+  if(!isFinite(n))return '—';
+  var a=Math.abs(n);
+  if(a>=1000000)return (n/1000000).toFixed(1)+'M';
+  if(a>=1000)return (n/1000).toFixed(1)+'K';
+  return String(Math.round(n));
+}
+function fmtClock(ts){
+  try{return new Date(ts).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false});}catch(e){return '';}
+}
+function fmtDateTime(ts){
+  try{return new Date(ts).toLocaleString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});}catch(e){return '';}
+}
+function setStatus(text,numbersText){
+  var t=$('statusText');if(t)t.textContent=text;
+  var n=$('statusNumbers');if(n)n.textContent=numbersText||'';
+}
+function emaSeries(values,period){
+  var out=[];var i;
+  for(i=0;i<values.length;i++)out.push(null);
+  if(values.length<period)return out;
+  var k=2/(period+1);var seed=0;
+  for(i=0;i<period;i++)seed+=values[i];
+  seed=seed/period;
+  out[period-1]=seed;
+  var prev=seed;
+  for(i=period;i<values.length;i++){prev=values[i]*k+prev*(1-k);out[i]=prev;}
+  return out;
+}
+function computeMACD(closes){
+  var fast=emaSeries(closes,12);
+  var slow=emaSeries(closes,26);
+  var n=closes.length;var i;
+  var macd=[];for(i=0;i<n;i++)macd.push(null);
+  var first=-1;
+  for(i=0;i<n;i++){
+    if(fast[i]!==null&&slow[i]!==null){macd[i]=fast[i]-slow[i];if(first<0)first=i;}
+  }
+  var signal=[];for(i=0;i<n;i++)signal.push(null);
+  var hist=[];for(i=0;i<n;i++)hist.push(null);
+  var sigStart=-1;
+  if(first>=0&&first+9<=n){
+    sigStart=first+8;
+    var seed=0;
+    for(i=first;i<=sigStart;i++)seed+=macd[i];
+    seed=seed/9;
+    signal[sigStart]=seed;
+    var k=2/(9+1);var prev=seed;
+    for(i=sigStart+1;i<n;i++){prev=macd[i]*k+prev*(1-k);signal[i]=prev;}
+    for(i=sigStart;i<n;i++)hist[i]=macd[i]-signal[i];
+  }
+  return {macd:macd,signal:signal,hist:hist,sigStart:sigStart};
+}
+function fetchJSON(url){
+  return fetch(url,{cache:'no-store'}).then(function(res){
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    return res.json();
+  });
+}
+function cacheKey(symbol,tf){return symbol+'@'+tf;}
+function findLastCross(macd,signal,sigStart){
+  var last=null;var i;
+  var start=Math.max(1,sigStart);
+  for(i=start;i<macd.length;i++){
+    if(macd[i-1]!==null&&signal[i-1]!==null&&macd[i]!==null&&signal[i]!==null){
+      if(macd[i-1]<=signal[i-1]&&macd[i]>signal[i])last={index:i,type:'up'};
+      else if(macd[i-1]>=signal[i-1]&&macd[i]<signal[i])last={index:i,type:'down'};
+    }
+  }
+  return last;
+}
+function fetchSignal(symbol,tf,force){
+  var key=cacheKey(symbol,tf);
+  var now=Date.now();
+  var cached=signalCache[key];
+  if(!force&&cached&&now-cached.at<CACHE_MS)return Promise.resolve(cached.data);
+  var klinesUrl=API+'klines?symbol='+encodeURIComponent(symbol)+'&interval='+encodeURIComponent(tf)+'&limit=500';
+  var tickerUrl=API+'ticker/24hr?symbol='+encodeURIComponent(symbol);
+  return Promise.all([
+    fetchJSON(klinesUrl),
+    fetchJSON(tickerUrl).catch(function(){return null;})
+  ]).then(function(pair){
+    var rows=pair[0];var ticker=pair[1];
+    var nowTs=Date.now();
+    var closed=[];
+    (rows||[]).forEach(function(r){
+      if(Array.isArray(r)&&r.length>=7){
+        var openTime=Number(r[0]);var closeTime=Number(r[6]);var close=Number(r[4]);
+        if(isFinite(openTime)&&isFinite(closeTime)&&isFinite(close)&&closeTime<nowTs)closed.push({t:openTime,c:close});
+      }
+    });
+    closed.sort(function(a,b){return a.t-b.t;});
+    if(closed.length<35)throw new Error('NOT_ENOUGH_CLOSED');
+    var used=closed.slice(-200);
+    var closes=used.map(function(x){return x.c;});
+    var times=used.map(function(x){return x.t;});
+    var calc=computeMACD(closes);
+    var lastIdx=closes.length-1;
+    if(calc.sigStart<0||calc.macd[lastIdx]===null||calc.signal[lastIdx]===null)throw new Error('MACD_NOT_READY');
+    var cross=findLastCross(calc.macd,calc.signal,calc.sigStart);
+    if(!cross)cross={index:lastIdx,type:calc.macd[lastIdx]>=calc.signal[lastIdx]?'up':'down'};
+    var lastPrice=null;var chg=null;var vol=null;
+    if(ticker){
+      lastPrice=Number(ticker.lastPrice);
+      chg=Number(ticker.priceChangePercent);
+      vol=Number(ticker.quoteVolume);
+      if(!isFinite(lastPrice))lastPrice=null;
+      if(!isFinite(chg))chg=null;
+      if(!isFinite(vol))vol=null;
+    }
+    if(lastPrice===null)lastPrice=closes[lastIdx];
+    var rec={
+      symbol:symbol,tf:tf,
+      lastPrice:lastPrice,priceChangePercent:chg,quoteVolume:vol,
+      state:calc.macd[lastIdx]>=calc.signal[lastIdx]?'above':'below',
+      crossType:cross.type,crossAt:times[cross.index],crossIndex:cross.index,
+      macd:calc.macd[lastIdx],signal:calc.signal[lastIdx],hist:calc.hist[lastIdx],
+      closes:closes,macdArr:calc.macd,signalArr:calc.signal,histArr:calc.hist,times:times,
+      candlesUsed:closes.length,closedCount:closed.length,
+      updatedAt:Date.now()
+    };
+    signalCache[key]={at:Date.now(),data:rec};
+    state.signals[key]=rec;
+    return rec;
+  });
+}
+function batchFetch(symbols,tf,force,onProgress){
+  var results={};var idx=0;var total=symbols.length;var done=0;
+  function worker(){
+    if(idx>=total)return Promise.resolve();
+    var sym=symbols[idx];idx++;
+    return fetchSignal(sym,tf,force).then(function(rec){
+      results[sym]=rec;
+    }).catch(function(){
+      results[sym]=null;
+    }).then(function(){
+      done++;
+      if(onProgress)onProgress(done,total);
+      return worker();
+    });
+  }
+  var workers=[];
+  for(var w=0;w<6;w++)workers.push(worker());
+  return Promise.all(workers).then(function(){return results;});
+}
+function ensureSymbols(force){
+  var now=Date.now();
+  if(!force&&state.symbols.length&&now-state.symbolsAt<60000)return Promise.resolve(state.symbols);
+  return fetchJSON(API+'ticker/24hr').then(function(rows){
+    var list=[];
+    (rows||[]).forEach(function(t){
+      var s=t.symbol||'';
+      var vol=Number(t.quoteVolume||0);
+      if(/USDT$/.test(s)&&s.indexOf('_')===-1&&vol>0){
+        list.push({symbol:s,vol:vol,lastPrice:Number(t.lastPrice),chg:Number(t.priceChangePercent)});
+      }
+    });
+    list.sort(function(a,b){return b.vol-a.vol;});
+    var syms=[];
+    PINNED.forEach(function(p){if(syms.indexOf(p)===-1)syms.push(p);});
+    list.forEach(function(x){
+      if(syms.length>=TOP_N)return;
+      if(syms.indexOf(x.symbol)===-1)syms.push(x.symbol);
+    });
+    list.forEach(function(x){state.tickers[x.symbol]=x;});
+    state.symbols=syms;
+    state.symbolsAt=Date.now();
+    return syms;
+  });
+}
+function orderedSymbols(){
+  var syms=state.symbols.slice();
+  function rank(s){
+    if(state.watch[s])return 0;
+    if(PINNED.indexOf(s)>=0)return 1;
+    return 2;
+  }
+  syms.sort(function(a,b){
+    var ra=rank(a);var rb=rank(b);
+    if(ra!==rb)return ra-rb;
+    var ta=state.tickers[a]?state.tickers[a].vol||0:0;
+    var tb=state.tickers[b]?state.tickers[b].vol||0:0;
+    return tb-ta;
+  });
+  return syms;
+}
+function loadTopList(force){
+  if(state.loading)return Promise.resolve();
+  state.loading=true;
+  var btn=$('refreshBtn');if(btn)btn.disabled=true;
+  setStatus('جارٍ جلب قائمة العقود والأسعار مباشرة من Binance…','TF='+state.tf+' | LOADING=1');
+  return ensureSymbols(force).then(function(syms){
+    setStatus('جارٍ حساب الماكد على الشموع المغلقة لكل عقد…','TF='+state.tf+' | SYMBOLS='+syms.length+' | LOADING=1');
+    return batchFetch(syms,state.tf,force,function(done,total){
+      setStatus('جارٍ حساب إشارات الماكد…','TF='+state.tf+' | DONE='+done+'/'+total+' | LOADING=1');
+    });
+  }).then(function(){
+    state.lastUpdated=Date.now();
+    state.loading=false;
+    if(btn)btn.disabled=false;
+    var ok=0;
+    state.symbols.forEach(function(s){if(state.signals[cacheKey(s,state.tf)])ok++;});
+    renderList();
+    if(state.selected){
+      var rec=state.signals[cacheKey(state.selected,state.tf)];
+      if(rec)renderDetail(rec);
+    }
+    setStatus('تحدثت البيانات مباشرة من Binance على آخر شموع مغلقة. انقر أي عقد لعرض رسم الماكد.','TF='+state.tf+' | SIGNALS='+ok+' | UPDATED='+new Date(state.lastUpdated).toISOString());
+  }).catch(function(){
+    state.loading=false;
+    if(btn)btn.disabled=false;
+    renderList();
+    setStatus('تعذر الاتصال بـ Binance. تحقق من اتصال الإنترنت ثم اضغط تحديث مباشر مرة أخرى.','TF='+state.tf+' | ERROR=CONNECTION_FAILED');
+  });
+}
+function badgeText(rec){return rec.state==='above'?'فوق الإشارة':'تحت الإشارة';}
+function renderList(){
+  var wrap=$('signals');
+  if(!wrap)return;
+  while(wrap.firstChild)wrap.removeChild(wrap.firstChild);
+  var q='';
+  var inp=$('searchInput');
+  if(inp)q=(inp.value||'').trim().toUpperCase();
+  var hasSearchResults=false;
+  orderedSymbols().forEach(function(sym){
+    if(q&&sym.indexOf(q)===-1)return;
+    var rec=state.signals[cacheKey(sym,state.tf)];
+    if(!rec)return;
+    if(state.filter!=='all'&&rec.state!==state.filter)return;
+    hasSearchResults=true;
+    var btn=document.createElement('button');
+    btn.type='button';btn.className='sig';
+    var top=document.createElement('div');top.className='sigTop';
+    var symEl=document.createElement('span');symEl.className='sym';
+    symEl.textContent=sym+(state.watch[sym]?' ★':'');
+    var bd=document.createElement('span');bd.className='badge '+rec.state;
+    bd.textContent=badgeText(rec);
+    top.appendChild(symEl);top.appendChild(bd);
+    var nums=document.createElement('div');nums.className='sigNums numbers';nums.setAttribute('dir','ltr');
+    nums.textContent='LAST '+fmtPrice(rec.lastPrice)+' | '+fmtPct(rec.priceChangePercent)+' | VOL '+fmtVol(rec.quoteVolume);
+    var nums2=document.createElement('div');nums2.className='sigNums numbers';nums2.setAttribute('dir','ltr');
+    nums2.textContent='MACD '+fmtSig(rec.macd)+' | SIG '+fmtSig(rec.signal)+' | HIST '+fmtSig(rec.hist)+' | CROSS '+(rec.crossType==='up'?'UP':'DOWN')+' '+fmtClock(rec.crossAt);
+    btn.appendChild(top);btn.appendChild(nums);btn.appendChild(nums2);
+    btn.addEventListener('click',function(){openDetail(sym);});
+    wrap.appendChild(btn);
+  });
+  var empty=$('emptyMsg');
+  if(empty)empty.hidden=hasSearchResults;
+}
+function showView(detail){
+  var lv=$('listView');var dv=$('detailView');
+  if(lv)lv.hidden=detail;
+  if(dv)dv.hidden=!detail;
+}
+function resetChartView(){
+  view.zoom=1;
+  view.shift=0;
+}
+function visibleWindow(rec){
+  var total=Math.min(CHART_POINTS,rec.closes.length);
+  var count=clamp(Math.round(total/view.zoom),10,total);
+  var maxOff=Math.max(0,total-count);
+  var shift=clamp(view.shift||0,0,maxOff);
+  var off=maxOff-shift;
+  var startGlobal=rec.closes.length-total;
+  return {count:count,start:startGlobal+off,off:off,maxOff:maxOff,total:total};
+}
+function renderDetail(rec){
+  state.selected=rec.symbol;
+  showView(true);
+  $('dSymbol').textContent=rec.symbol;
+  $('dWatch').textContent=state.watch[rec.symbol]?'★':'☆';
+  $('dPrice').textContent='LAST '+fmtPrice(rec.lastPrice)+' USDT';
+  $('dChange').textContent='24H '+fmtPct(rec.priceChangePercent)+' | VOL '+fmtVol(rec.quoteVolume)+' USDT | TF '+rec.tf;
+  var st=$('dState');
+  if(rec.state==='above'){
+    st.className='stateLine above';
+    st.textContent='الحالة: فوق خط الإشارة — الميل للشراء في المتابعة';
+  }else{
+    st.className='stateLine below';
+    st.textContent='الحالة: تحت خط الإشارة — الميل للبيع في المتابعة';
+  }
+  $('dNumbers').textContent='MACD '+fmtSig(rec.macd)+' | SIGNAL '+fmtSig(rec.signal)+' | HIST '+fmtSig(rec.hist)+' | CROSS_AT '+new Date(rec.crossAt).toISOString();
+  $('dCross').textContent='آخر تقاطع كان '+(rec.crossType==='up'?'للأعلى':'للأسفل')+'، وهو ظاهر بعلامة واضحة على الرسم عند نقطة التقاطع. الإعدادات ثابتة على الشموع المغلقة فقط.';
+  drawChart(rec);
+}
+function openDetail(symbol){
+  state.selected=symbol;
+  showView(true);
+  resetChartView();
+  $('dSymbol').textContent=symbol;
+  $('dWatch').textContent=state.watch[symbol]?'★':'☆';
+  $('dPrice').textContent='';
+  $('dChange').textContent='';
+  $('dState').className='stateLine';
+  $('dState').textContent='جارٍ جلب الشموع المغلقة وحساب الماكد مباشرة…';
+  $('dNumbers').textContent='';
+  $('dCross').textContent='';
+  var rec=state.signals[cacheKey(symbol,state.tf)];
+  if(rec){renderDetail(rec);return;}
+  fetchSignal(symbol,state.tf,false).then(function(r){
+    if(state.selected===symbol)renderDetail(r);
+  }).catch(function(){
+    if(state.selected===symbol){
+      $('dState').textContent='تعذر جلب هذا العقد الآن. تأكد من الرمز كاملًا ثم حاول مرة أخرى.';
+      $('dNumbers').textContent='SYMBOL='+symbol+' | TF='+state.tf+' | ERROR=FETCH_FAILED';
+    }
+  });
+}
+function openSearched(symbol){
+  state.selected=symbol;
+  showView(true);
+  resetChartView();
+  $('dSymbol').textContent=symbol;
+  $('dWatch').textContent=state.watch[symbol]?'★':'☆';
+  $('dPrice').textContent='';
+  $('dChange').textContent='';
+  $('dState').className='stateLine';
+  $('dState').textContent='جارٍ التحقق من العقد وجلب بياناته مباشرة من Binance…';
+  $('dNumbers').textContent='';
+  $('dCross').textContent='';
+  setStatus('جارٍ جلب العقد المطلوب مباشرة من Binance…','SYMBOL='+symbol+' | TF='+state.tf+' | LOADING=1');
+  fetchSignal(symbol,state.tf,true).then(function(rec){
+    if(state.symbols.indexOf(symbol)===-1)state.symbols.unshift(symbol);
+    state.tickers[symbol]={symbol:symbol,vol:rec.quoteVolume||0,lastPrice:rec.lastPrice,chg:rec.priceChangePercent};
+    renderList();
+    if(state.selected===symbol)renderDetail(rec);
+    setStatus('تم جلب العقد المطلوب مباشرة. يمكنك التبديل بين الفريمات من الأعلى.','SYMBOL='+symbol+' | TF='+state.tf+' | UPDATED='+new Date(rec.updatedAt).toISOString());
+  }).catch(function(){
+    if(state.selected===symbol){
+      $('dState').textContent='العقد غير موجود كعقد آجل دائم مقوم بـ USDT أو تعذر جلبه الآن. اكتب الرمز كاملًا مثل SUPERUSDT.';
+      $('dNumbers').textContent='SYMBOL='+symbol+' | TF='+state.tf+' | ERROR=FETCH_FAILED';
+      $('dCross').textContent='جرّب كتابة رمز العقد كاملًا بالحروف الإنجليزية مع إضافة لاحقة العملة في النهاية كما تظهر في Binance.';
+    }
+    setStatus('تعذر جلب العقد المطلوب. راجع الرمز ثم حاول مرة أخرى.','SYMBOL='+symbol+' | ERROR=FETCH_FAILED');
+  });
+}
+function drawChart(rec){
+  var canvas=$('chart');
+  if(!canvas||!rec)return;
+  var cssW=canvas.clientWidth||360;
+  var cssH=Math.round(clamp(cssW*0.58,220,420));
+  var dpr=window.devicePixelRatio||1;
+  canvas.width=Math.round(cssW*dpr);
+  canvas.height=Math.round(cssH*dpr);
+  canvas.style.height=cssH+'px';
+  var ctx=canvas.getContext('2d');
+  if(!ctx)return;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,cssW,cssH);
+  var win=visibleWindow(rec);
+  var s=win.start;var e=s+win.count-1;
+  var min=Infinity;var max=-Infinity;var i;
+  for(i=s;i<=e;i++){
+    var m=rec.macdArr[i];var g=rec.signalArr[i];
+    if(m!==null){if(m<min)min=m;if(m>max)max=m;}
+    if(g!==null){if(g<min)min=g;if(g>max)max=g;}
+  }
+  if(!isFinite(min)||!isFinite(max)){min=-1;max=1;}
+  if(max-min<1e-12){max+=1;min-=1;}
+  var pad=(max-min)*0.10;max+=pad;min-=pad;
+  var L=10;var R=cssW-10;var T=14;var B=cssH-26;
+  var plotW=R-L;var plotH=B-T;
+  function X(idx){return L+plotW*((idx-s)/Math.max(1,(e-s)));}
+  function Y(v){return T+plotH*((max-v)/(max-min));}
+  ctx.font='11px sans-serif';
+  ctx.fillStyle='#93a4bc';
+  ctx.textAlign='left';
+  ctx.fillText(fmtSig(max),L+2,T+10);
+  ctx.textAlign='left';
+  ctx.fillText(fmtSig(min),L+2,B-2);
+  if(min<0&&max>=0){
+    ctx.strokeStyle='#475569';ctx.lineWidth=1;ctx.setLineDash([4,4]);
+    ctx.beginPath();ctx.moveTo(L,Y(0));ctx.lineTo(R,Y(0));ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  if(rec.crossIndex>=s&&rec.crossIndex<=e){
+    var cx=X(rec.crossIndex);
+    ctx.strokeStyle=rec.crossType==='up'?'#16a34a':'#dc2626';
+    ctx.lineWidth=1.5;ctx.setLineDash([3,4]);
+    ctx.beginPath();ctx.moveTo(cx,T);ctx.lineTo(cx,B);ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  function drawLine(arr,color){
+    ctx.strokeStyle=color;ctx.lineWidth=2;ctx.lineJoin='round';ctx.lineCap='round';
+    ctx.beginPath();
+    var started=false;
+    for(var j=s;j<=e;j++){
+      var v=arr[j];
+      if(v===null){started=false;continue;}
+      var x=X(j);var y=Y(v);
+      if(!started){ctx.moveTo(x,y);started=true;}else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+  }
+  drawLine(rec.signalArr,'#dc2626');
+  drawLine(rec.macdArr,'#16a34a');
+  var lastI=rec.closes.length-1;
+  function dot(idx,val,color){
+    if(val===null||idx<s||idx>e)return;
+    ctx.fillStyle=color;
+    ctx.beginPath();ctx.arc(X(idx),Y(val),3.5,0,Math.PI*2);ctx.fill();
+  }
+  if(lastI>=s&&lastI<=e){
+    dot(lastI,rec.macdArr[lastI],'#16a34a');
+    dot(lastI,rec.signalArr[lastI],'#dc2626');
+  }
+  if(rec.crossIndex>=s&&rec.crossIndex<=e&&rec.macdArr[rec.crossIndex]!==null){
+    dot(rec.crossIndex,rec.macdArr[rec.crossIndex],rec.crossType==='up'?'#16a34a':'#dc2626');
+  }
+  ctx.fillStyle='#93a4bc';
+  ctx.textAlign='left';
+  ctx.fillText(fmtClock(rec.times[s]),L,B+16);
+  ctx.textAlign='right';
+  ctx.fillText(fmtClock(rec.times[e]),R,B+16);
+}
+function currentRecord(){
+  if(!state.selected)return null;
+  return state.signals[cacheKey(state.selected,state.tf)]||null;
+}
+function redraw(){
+  var rec=currentRecord();
+  if(rec)drawChart(rec);
+}
+function pointsPerPx(rec){
+  var win=visibleWindow(rec);
+  var canvas=$('chart');
+  var w=canvas?canvas.clientWidth:360;
+  return win.count/Math.max(1,w-20);
+}
+function bindChartGestures(){
+  var canvas=$('chart');
+  if(!canvas)return;
+  var pointers=new Map();
+  var pinch=null;
+  function pos(e){
+    var r=canvas.getBoundingClientRect();
+    return {x:e.clientX-r.left,y:e.clientY-r.top};
+  }
+  canvas.addEventListener('pointerdown',function(e){
+    try{canvas.setPointerCapture(e.pointerId);}catch(err){}
+    pointers.set(e.pointerId,pos(e));
+    if(pointers.size===2){
+      var pts=Array.from(pointers.values());
+      pinch={d0:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),cx0:(pts[0].x+pts[1].x)/2,cy0:(pts[0].y+pts[1].y)/2};
+    }
+    e.preventDefault();
+  });
+  canvas.addEventListener('pointermove',function(e){
+    if(!pointers.has(e.pointerId))return;
+    var prev=pointers.get(e.pointerId);
+    var cur=pos(e);
+    pointers.set(e.pointerId,cur);
+    var rec=currentRecord();
+    if(!rec)return;
+    if(pointers.size===2&&pinch){
+      var pts=Array.from(pointers.values());
+      var d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+      var cx=(pts[0].x+pts[1].x)/2;
+      if(pinch.d0>0&&d>0){
+        view.zoom=clamp(view.zoom*(d/pinch.d0),1,4);
+      }
+      var pp=pointsPerPx(rec);
+      view.shift=(view.shift||0)+(cx-pinch.cx0)*pp;
+      if(view.zoom<=1.001){view.zoom=1;view.shift=0;}
+      pinch={d0:d,cx0:cx,cy0:(pts[0].y+pts[1].y)/2};
+      drawChart(rec);
+    }else if(pointers.size===1){
+      if(view.zoom>1){
+        var pp2=pointsPerPx(rec);
+        view.shift=(view.shift||0)+(cur.x-prev.x)*pp2;
+        drawChart(rec);
+      }
+    }
+    e.preventDefault();
+  });
+  function endPointer(e){
+    pointers.delete(e.pointerId);
+    if(pointers.size<2)pinch=null;
+  }
+  canvas.addEventListener('pointerup',endPointer);
+  canvas.addEventListener('pointercancel',endPointer);
+  canvas.addEventListener('dblclick',function(){
+    view.zoom=1;view.shift=0;redraw();
+  });
+  canvas.addEventListener('wheel',function(e){
+    e.preventDefault();
+    view.zoom=clamp(view.zoom*Math.exp(-e.deltaY*0.0015),1,4);
+    if(view.zoom<=1.001){view.zoom=1;view.shift=0;}
+    redraw();
+  },{passive:false});
+}
+function loadPrefs(){
+  try{
+    var raw=localStorage.getItem('macdMobilePrefsV1');
+    if(raw){
+      var p=JSON.parse(raw);
+      if(p&&p.watch)state.watch=p.watch;
+      if(p&&p.tf&&TF_LABEL[p.tf])state.tf=p.tf;
+    }
+  }catch(e){}
+}
+function savePrefs(){
+  try{localStorage.setItem('macdMobilePrefsV1',JSON.stringify({watch:state.watch,tf:state.tf}));}catch(e){}
+}
+function syncTfButtons(){
+  document.querySelectorAll('.tf').forEach(function(b){
+    if(b.getAttribute('data-tf')===state.tf)b.classList.add('active');
+    else b.classList.remove('active');
+  });
+}
+function normalizeSymbol(raw){
+  var s=(raw||'').trim().toUpperCase().replace(/[\s\-\/]/g,'');
+  if(!s)return '';
+  if(!/USDT$/.test(s))s=s+'USDT';
+  return s;
+}
+function switchTimeframe(tf){
+  if(!TF_LABEL[tf]||tf===state.tf){
+    syncTfButtons();
+    return;
+  }
+  state.tf=tf;
+  savePrefs();
+  syncTfButtons();
+  resetChartView();
+  var detailVisible=$('detailView')&&!$('detailView').hidden;
+  if(detailVisible&&state.selected){
+    openDetail(state.selected);
+    setStatus('تم التبديل إلى إطار '+TF_LABEL[tf]+'. يجري جلب الشموع المغلقة لهذا الإطار.','TF='+tf+' | SYMBOL='+state.selected+' | LOADING=1');
+  }else{
+    loadTopList(false);
+  }
+}
+var deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();
+  deferredInstallPrompt=e;
+  var b=$('installBtn');
+  if(b)b.hidden=false;
+});
+function init(){
+  loadPrefs();
+  syncTfButtons();
+  document.querySelectorAll('.tf').forEach(function(b){
+    b.addEventListener('click',function(){switchTimeframe(b.getAttribute('data-tf'));});
+  });
+  document.querySelectorAll('.filter').forEach(function(b){
+    b.addEventListener('click',function(){
+      state.filter=b.getAttribute('data-filter')||'all';
+      document.querySelectorAll('.filter').forEach(function(x){
+        if(x===b)x.classList.add('active');else x.classList.remove('active');
+      });
+      renderList();
+    });
+  });
+  var refreshBtn=$('refreshBtn');
+  if(refreshBtn)refreshBtn.addEventListener('click',function(){loadTopList(true);});
+  var backBtn=$('backBtn');
+  if(backBtn)backBtn.addEventListener('click',function(){
+    state.selected=null;
+    showView(false);
+    renderList();
+  });
+  var watchBtn=$('dWatch');
+  if(watchBtn)watchBtn.addEventListener('click',function(){
+    var s=state.selected;
+    if(!s)return;
+    if(state.watch[s])delete state.watch[s];else state.watch[s]=true;
+    savePrefs();
+    watchBtn.textContent=state.watch[s]?'★':'☆';
+    renderList();
+  });
+  var resetBtn=$('resetView');
+  if(resetBtn)resetBtn.addEventListener('click',function(){
+    view.zoom=1;view.shift=0;redraw();
+  });
+  var form=$('searchForm');
+  if(form)form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var raw=$('searchInput')?$('searchInput').value:'';
+    var sym=normalizeSymbol(raw);
+    if(!/^[A-Z0-9]{2,30}$/.test(sym)){
+      setStatus('اكتب رمز العقد كاملًا كما في Binance، وسيُفتح العقد المطلوب مباشرة.','QUERY='+(raw||'').trim().toUpperCase()+' | ERROR=INVALID_SYMBOL');
+      return;
+    }
+    openSearched(sym);
+  });
+  var inp=$('searchInput');
+  if(inp)inp.addEventListener('input',function(){renderList();});
+  var installBtn=$('installBtn');
+  if(installBtn)installBtn.addEventListener('click',function(){
+    if(!deferredInstallPrompt)return;
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(function(){
+      deferredInstallPrompt=null;
+      installBtn.hidden=true;
+    }).catch(function(){});
+  });
+  bindChartGestures();
+  if('serviceWorker' in navigator){
+    /* single-file version: no service worker */
+  }
+  window.addEventListener('resize',function(){redraw();});
+  setInterval(function(){
+    if(document.hidden||state.loading)return;
+    if(Date.now()-state.lastUpdated>=120000)loadTopList(true);
+  },30000);
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden&&!state.loading&&state.lastUpdated&&Date.now()-state.lastUpdated>=120000)loadTopList(true);
+  });
+  loadTopList(true);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+else init();
+
+</script>
+</body>
+</html>
